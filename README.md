@@ -14,7 +14,7 @@ npm install
 npm run dev      # http://localhost:3000
 ```
 
-Node 24 (see [`.nvmrc`](.nvmrc) and the `engines` field in `package.json`).
+Node 26 (see [`.nvmrc`](.nvmrc) and the `engines` field in `package.json`).
 
 ```bash
 npm run build    # production build
@@ -129,7 +129,7 @@ install beyond what is in `package.json`.
 
 ## Deploy
 
-It is a standard Next.js App Router app and deploys to Vercel (or any Node 24
+It is a standard Next.js App Router app and deploys to Vercel (or any Node 26
 host) with `npm run build`. There is no bespoke build step.
 
 ## License
