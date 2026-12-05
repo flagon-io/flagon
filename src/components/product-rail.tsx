@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import Link from "next/link";
-import { ArrowRight, Code2, Globe, Plug, Terminal } from "lucide-react";
+import { ArrowRight, Code2, Gamepad2, Globe, Keyboard, Monitor, Plug, Terminal } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { SCENES } from "@/components/art/scenes";
 import { slantForAspect } from "@/lib/slant";
@@ -76,6 +76,9 @@ const SURFACE: Record<ProductSurface, { label: string; icon: typeof Globe }> = {
   git: { label: "Git", icon: Terminal },
   mcp: { label: "MCP", icon: Plug },
   api: { label: "API", icon: Code2 },
+  windows: { label: "Windows", icon: Monitor },
+  keyboard: { label: "Keyboard", icon: Keyboard },
+  controller: { label: "Controllers", icon: Gamepad2 },
 };
 
 export function ProductRail({ className }: { className?: string }) {

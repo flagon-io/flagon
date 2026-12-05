@@ -14,7 +14,7 @@ import { PRODUCTS } from "@/lib/products";
 export const metadata: Metadata = {
   title: "Products",
   description:
-    "The products Flagon, Inc. builds, each with its own site and its own team, held to the same standard. The first one is brewing.",
+    "The products Flagon, Inc. builds, each with its own site and its own team, held to the same standard. The first is Riffover, a rhythm game that plays along with any song on your PC.",
 };
 
 const TRAITS: { title: string; body: string; art: SceneName }[] = [
@@ -55,9 +55,10 @@ export default function ProductsPage() {
             What we&rsquo;re building.
           </h1>
           <p className="mt-6 max-w-xl text-pretty text-base/relaxed text-muted-foreground sm:text-lg/relaxed">
-            {site.legalName} makes software for developers. Each product is its
-            own thing, with its own site and the team that builds it. This is
-            where we introduce them.
+            {site.legalName} makes software people are glad to use, from
+            developer tools to games. Each product is its own thing, with its
+            own site and the team that builds it. This is where we introduce
+            them.
           </p>
         </section>
 

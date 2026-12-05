@@ -12,6 +12,7 @@ import {
   corners,
   frame,
   iso,
+  pts,
   type P3,
 } from "@/components/art/iso";
 
@@ -509,7 +510,89 @@ export function StairsArt({ id = "art-stairs", className, label }: SceneProps) {
   );
 }
 
+/**
+ * A note highway, for a rhythm game: five lanes running back into the
+ * distance, a strike line near the front, and gems riding toward it. On hover
+ * the gems slide down to the line. Lane colors come from --art-lane-1 to
+ * --art-lane-5 when the product's palette sets them, and fall back to the
+ * accent otherwise.
+ */
+export function HighwayArt({ id = "art-highway", className, label }: SceneProps) {
+  const ids = artIds(id);
+  const lanes = 5;
+  const L = 22; // lane width, along x
+  const W = lanes * L;
+  const D = 280; // highway length, along y (larger y is nearer)
+  const T = 10; // board thickness
+  const x0 = -W / 2;
+  const y0 = -D / 2;
+  const yStrike = y0 + D - 30;
+  const lane = (i: number) => x0 + i * L + L / 2;
+  const color = (i: number) => `var(--art-lane-${i + 1}, var(--art-accent))`;
+  const fill = (i: number) => `var(--art-lane-${i + 1}, var(--art-accent-fill))`;
+  // Gems, back to front: [lane, distance ahead of the strike line].
+  const gems: [number, number][] = [
+    [3, 210],
+    [1, 182],
+    [4, 150],
+    [2, 120],
+    [0, 92],
+    [2, 64],
+    [3, 64],
+    [1, 36],
+  ];
+  const hop = 28;
+  return (
+    <Art
+      id={id}
+      viewBox={frame([[x0, y0, 0], [x0 + W, y0, 0], [x0 + W, y0 + D, 0], [x0, y0 + D, 0], [x0, y0, T + 8]])}
+      className={className}
+      label={label}
+      guides={axes([x0 + W, y0 + D, 0])}
+    >
+      <Box at={[x0, y0, 0]} size={[W, D, T]} hatch="left" hatchId={ids.hatch} />
+      {/* Lane dividers, and the beat lines across them. */}
+      {Array.from({ length: lanes - 1 }, (_, i) => (
+        <Line key={`l${i}`} ps={[[x0 + (i + 1) * L, y0, T], [x0 + (i + 1) * L, y0 + D, T]]} ink="faint" />
+      ))}
+      {Array.from({ length: 8 }, (_, i) => {
+        const y = yStrike - (i + 1) * 30;
+        return y > y0 ? <Line key={`b${i}`} ps={[[x0, y, T], [x0 + W, y, T]]} ink="faint" dots /> : null;
+      })}
+      {/* The strike line, with a fret ring in each lane. */}
+      <Line ps={[[x0, yStrike, T], [x0 + W, yStrike, T]]} ink="ink" width={1.5} />
+      {Array.from({ length: lanes }, (_, i) => {
+        const c = corners([lane(i) - 7, yStrike - 7, T], [14, 14, 0]);
+        return (
+          <polygon
+            key={`f${i}`}
+            points={pts([c.t00, c.t10, c.t11, c.t01])}
+            fill="var(--art-node)"
+            stroke={color(i)}
+            strokeWidth={1.5}
+            vectorEffect="non-scaling-stroke"
+          />
+        );
+      })}
+      {gems.map(([i, ahead], k) => {
+        const c = corners([lane(i) - 6, yStrike - ahead - 6, T], [12, 12, 5]);
+        return (
+          <Move key={k} to={along("y", hop)} delay={k * 30}>
+            <g stroke={color(i)} strokeWidth={1} strokeLinejoin="round">
+              <polygon points={pts([c.b01, c.b11, c.t11, c.t01])} fill="var(--art-left)" vectorEffect="non-scaling-stroke" />
+              <polygon points={pts([c.b10, c.b11, c.t11, c.t10])} fill="var(--art-right)" vectorEffect="non-scaling-stroke" />
+              <polygon points={pts([c.t00, c.t10, c.t11, c.t01])} fill={fill(i)} vectorEffect="non-scaling-stroke" />
+            </g>
+          </Move>
+        );
+      })}
+      <Callout p={[x0 + W, yStrike, T]} text="on the beat" dx={30} dy={14} />
+    </Art>
+  );
+}
+
 export const SCENES = {
+  highway: HighwayArt,
   handbook: HandbookArt,
   open: OpenArt,
   pricing: PricingArt,
