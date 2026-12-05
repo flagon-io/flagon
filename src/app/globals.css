@@ -593,6 +593,29 @@ label[for] {
   }
 }
 
+/* Product palettes for the line art (Product.card.artClass in lib/products.ts).
+ * Each repaints a drawing in the product's own colors, which are fixed: they
+ * don't follow the site's theme, because the product's card art doesn't. */
+.art-riffover {
+  --art-ink: rgba(242, 240, 236, 0.82);
+  --art-line: rgba(242, 240, 236, 0.34);
+  --art-faint: rgba(242, 240, 236, 0.14);
+  --art-node: #0d0a14;
+  --art-top: #1d1729;
+  --art-left: #15111d;
+  --art-right: #0d0a14;
+  --art-accent: #ffb22e;
+  --art-accent-fill: #4a3410;
+  --art-accent-2: rgba(242, 240, 236, 0.5);
+  --art-accent-2-fill: #15111d;
+  /* Riffover's fret colors, lane 1 to 5. */
+  --art-lane-1: #3ddc84;
+  --art-lane-2: #ff4d5e;
+  --art-lane-3: #ffd43b;
+  --art-lane-4: #4dabf7;
+  --art-lane-5: #ff922b;
+}
+
 /* Slant (lib/slant.ts, components/slant.tsx). One lean for every slanted edge
  * on the site: --tilt is the horizontal run per unit of height, about 8.5
  * degrees. Keep it in step with TILT in lib/slant.ts. Skewing rather than
