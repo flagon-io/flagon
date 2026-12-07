@@ -24,7 +24,7 @@ export type ProductSurface =
   | "git"
   | "mcp"
   | "api"
-  | "windows"
+  | "desktop"
   | "keyboard"
   | "controller";
 
@@ -111,9 +111,9 @@ export const PRODUCTS: Product[] = [
     name: "Riffover",
     url: "https://www.riffover.com",
     domain: "riffover.com",
-    tagline: "Play along to any song on your PC.",
+    tagline: "Play any song. Bring the band.",
     description:
-      "Riffover is a rhythm game you build your own setlist for. Play along with whatever is playing on your Windows PC, grab openly licensed songs and charts the community shares on its marketplace, or pull tracks from sources that have them licensed. Whatever you pick, you're on stage with a crowd, a count-in, and a note highway for guitar or drums.",
+      "Riffover is a free, open-source rhythm game that plays along with the music app you already use. If your app plays it, Riffover charts it in one listen. Add free, openly licensed songs from Explore, community charts from any source you add, or charts you record yourself, and play them with up to four players on one computer, on Windows, macOS, or Linux.",
     status: "In development",
     logo: {
       // Rendered from Riffover's own logotype source (web/lib/wordmark.ts in
@@ -131,38 +131,38 @@ export const PRODUCTS: Product[] = [
       ].join(", "),
       ink: "#f2f0ec",
       accent: "#ffb22e",
-      surfaces: ["windows", "keyboard", "controller"],
+      surfaces: ["desktop", "keyboard", "controller"],
       scene: "highway",
       artClass: "art-riffover",
     },
     page: {
-      pitch: "Your setlist, from anywhere you're allowed to play it.",
+      pitch: "Your setlist: every song you've charted, downloaded, or imported.",
       story: [
         "Rhythm games have always had the same ceiling: you play the songs one company licensed and charted for you, and when the setlist runs out, so does the game. The music you actually listen to is almost never on it, and the charts people make for each other live in a gray area nobody can build on.",
-        "Riffover is built to be the other thing: a game you shape around the music you have the right to play. It can listen to a song playing in your own music app, once and right there on your PC, and chart it for guitar and drums. It can download songs and charts from a community marketplace, where everything is openly licensed and credited. And it's growing a way for anyone with licensed music, a label, a store, or a charting community, to offer songs straight into the game.",
-        "The rules stay simple. Audio on the marketplace is only accepted under open licenses like CC0, CC BY, CC BY-SA, or MIT, every upload is reviewed before it's listed, and every song carries its credits. Audio Riffover listens to on your PC is never saved or uploaded. No account is needed to play, and it's open source, built in public like everything we make.",
-        "It's early: pre-alpha dev builds, before early access, with a lot in flight on the marketplace and the sources behind it. We've applied to bring it to Steam.",
+        "Riffover is built to be the other thing: a game you shape around the music you already have. It follows the song playing in your own music app, listens once right there on your computer, and charts it. It downloads free, openly licensed songs from Explore, each with a hand-made chart and its credits. It searches community charts from any source you add, over an open protocol anyone can implement. And its Studio lets you record a chart by playing along, or edit one right on the highway.",
+        "The rules stay simple. Charts are welcome for any song, but audio is only shared when it's the uploader's own work or openly licensed (CC0, CC BY, CC BY-SA, MIT, or public domain), and every upload is reviewed by a person before it's listed. Audio Riffover listens to on your computer is never saved or uploaded. No account is needed to play, and it's open source under the MIT License, built in public like everything we make.",
+        "It's early: pre-alpha dev builds for Windows, macOS, and Linux, earlier than early access. Following your music app is Windows-only for now, with macOS and Linux coming.",
       ],
       stepsHeader: {
         title: "How it works",
-        lead: "Bring a song in whichever way suits you, and Riffover gets it on the highway.",
+        lead: "Any song to the stage in three steps, and then it's yours to make.",
       },
       steps: [
         {
-          title: "Pick a song",
-          body: "Play a track in your music app, download an openly licensed song from the marketplace, or point Riffover at a folder of charts you already have.",
-        },
-        {
-          title: "Get a chart",
-          body: "Shared songs come with hand-made charts. Anything else, Riffover listens to once and charts for guitar and drums at four difficulties.",
+          title: "Play a song",
+          body: "Play a track in your music app and Riffover listens, or open a free song from Explore or a chart you already have. Anything without a chart gets one in a single listen.",
         },
         {
           title: "Pick your part",
-          body: "Choose Play, then guitar or drums and a difficulty. The crowd fires up and four clicks count you in.",
+          body: "Guitar, bass, drums, or vocals, at Easy, Medium, Hard, or Expert. The crowd fires up and you get counted in.",
         },
         {
           title: "Hit the notes",
-          body: "The song comes in on the downbeat with the highway rolling. Hit the notes as they cross the line to build your multiplier.",
+          body: "Hit the notes as they cross the line on the beat to build your multiplier and fill Surge. Miss too much and the crowd meter fails the song.",
+        },
+        {
+          title: "Make it yours",
+          body: "Record your own chart, tune it in the editor, keep every version, and share it back through Explore.",
         },
       ],
       featuresHeader: {
@@ -171,43 +171,43 @@ export const PRODUCTS: Product[] = [
       },
       features: [
         {
-          title: "Any song you can play",
-          body: "If it plays in a music app on your PC, Riffover can learn it in one listen. Charting happens locally, and the audio is gone the moment the chart is built.",
+          title: "The music app you already use",
+          body: "If your app plays it, Riffover can chart it in one listen. Charting happens locally, never touches your accounts, and AUTO CHART never saves or uploads your audio.",
         },
         {
-          title: "A community marketplace",
-          body: "Players share songs and charts at riffover.com. Audio is only accepted under open licenses, every upload is reviewed, and every listing carries full credits.",
+          title: "Free songs in Explore",
+          body: "Openly licensed songs that play right inside Riffover: the music, a hand-made chart, and the credits in one download. Player uploads are reviewed before they're listed.",
         },
         {
-          title: "Licensed sources",
-          body: "An open protocol, in the works, lets anyone with the rights, a label, a store, or a charting community, offer songs that show up right in the game.",
+          title: "Any source you add",
+          body: "Riffover's own listings are just one source. The source protocol is open, so anyone can run one, and Riffover searches every source you add for charts to the song playing.",
         },
         {
-          title: "Make it yours",
-          body: "Import a folder of charts you already have, hand-tune a chart and share it back, and set up the game the way you like to play.",
+          title: "A Studio for your charts",
+          body: "RECORD writes down everything you play, EDIT IT opens any chart on the highway itself, and every chart is kept as a version with its own scores.",
         },
         {
-          title: "Guitar or drums",
-          body: "Every song gets both parts at four difficulties, with their own best scores. Vocals are on the way.",
+          title: "Bring the band",
+          body: "Up to four players on one computer, on guitar and drum controllers, a USB-MIDI kit, a microphone, or the keyboard.",
         },
         {
-          title: "Real controllers",
-          body: "Xbox 360 and Xbox One and Series guitars work with no setup, tilt and whammy included. No controller? Play on the keyboard.",
+          title: "Verified leaderboards",
+          body: "Every leaderboard score is re-judged by Riffover's server from the run's inputs, never taken on the game's word.",
         },
       ],
       pricing: {
         summary:
-          "Riffover is open source, so the code and the dev builds on GitHub are free for anyone. It's coming to Steam at a pocket-change price, for anyone who wants it in their library or just wants to chip in.",
+          "Riffover is free to download, and the download is the whole game. If you can, chip in: the suggested $10 keeps Riffover going, unlocks nothing in the game, and puts a Supporter badge on your profile.",
         points: [
-          "Free dev builds for Windows, straight from GitHub",
-          "A small one-time price on Steam, when it lands",
-          "No subscription, no ads, no account to play",
+          "Free dev builds for Windows, macOS, and Linux",
+          "Optional support, $10 suggested, pay what you like",
+          "Open source under MIT, no ads, no account to play",
         ],
       },
       links: [
         { label: "Visit riffover.com", href: "https://www.riffover.com", hint: "riffover.com" },
         { label: "Get a dev build", href: "https://www.riffover.com/download", hint: "riffover.com/download" },
-        { label: "Browse the marketplace", href: "https://www.riffover.com/marketplace", hint: "riffover.com/marketplace" },
+        { label: "Browse Explore", href: "https://www.riffover.com/explore", hint: "riffover.com/explore" },
         { label: "See how it works", href: "https://www.riffover.com/how-it-works", hint: "riffover.com/how-it-works" },
       ],
     },

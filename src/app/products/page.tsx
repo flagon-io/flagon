@@ -14,7 +14,7 @@ import { PRODUCTS } from "@/lib/products";
 export const metadata: Metadata = {
   title: "Products",
   description:
-    "The products Flagon, Inc. builds, each with its own site and its own team, held to the same standard. The first is Riffover, a rhythm game that plays along with any song on your PC.",
+    "The products Flagon, Inc. builds, each with its own site and its own team, held to the same standard. The first is Riffover, a rhythm game that plays along with the music app you already use.",
 };
 
 const TRAITS: { title: string; body: string; art: SceneName }[] = [

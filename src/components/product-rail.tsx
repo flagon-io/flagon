@@ -76,7 +76,7 @@ const SURFACE: Record<ProductSurface, { label: string; icon: typeof Globe }> = {
   git: { label: "Git", icon: Terminal },
   mcp: { label: "MCP", icon: Plug },
   api: { label: "API", icon: Code2 },
-  windows: { label: "Windows", icon: Monitor },
+  desktop: { label: "Windows, macOS & Linux", icon: Monitor },
   keyboard: { label: "Keyboard", icon: Keyboard },
   controller: { label: "Controllers", icon: Gamepad2 },
 };
