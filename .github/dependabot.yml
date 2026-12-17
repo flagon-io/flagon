@@ -1,7 +1,12 @@
 version: 2
 
 # Weekly dependency updates, grouped so a normal week is one or two pull
-# requests, not a dozen. CI (.github/workflows/ci.yml) checks each one.
+# requests, not a dozen. CI (.github/workflows/ci.yml) checks each one, and
+# patch and minor updates merge themselves when it passes
+# (.github/workflows/dependabot-auto-merge.yml). Majors wait for a person.
+#
+# The cooldown holds back new releases for a week, so a bad or compromised one
+# has time to be caught before it can merge. Security updates skip it.
 
 updates:
   - package-ecosystem: npm
@@ -9,6 +14,8 @@ updates:
     schedule:
       interval: weekly
       day: monday
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 10
     # Majors we can't take yet. Patches and minors still come through.
     ignore:
@@ -49,6 +56,8 @@ updates:
     schedule:
       interval: weekly
       day: monday
+    cooldown:
+      default-days: 7
     groups:
       actions:
         patterns:

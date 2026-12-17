@@ -1,0 +1,53 @@
+name: Dependabot auto-merge
+
+# Patch and minor updates merge themselves once CI passes: this only turns on
+# GitHub's auto-merge, and branch protection on main holds the merge until the
+# required check is green. Majors, and anything we can't classify, wait for a
+# person.
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: dependabot-auto-merge-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  auto-merge:
+    name: Auto-merge patch and minor updates
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # Dependabot lists each update and its semver type in the commit message.
+      # (Read here directly because the repo only allows GitHub-owned actions,
+      # which rules out dependabot/fetch-metadata.) Every commit must be
+      # Dependabot's own and signed, and every update must be patch or minor.
+      - name: Turn auto-merge on or off
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          safe=$(gh api "repos/$GH_REPO/pulls/$PR/commits?per_page=100" --jq '
+            ([.[].commit.message | scan("(?m)^- dependency-name:")] | length) as $updates
+            | ([.[].commit.message | scan("(?m)^  update-type: version-update:semver-(?:patch|minor)\\s*$")] | length) as $small
+            | $updates > 0 and $updates == $small
+              and all(.[]; .author.login == "dependabot[bot]" and .commit.verification.verified)')
+
+          if [ "$safe" = "true" ]; then
+            gh pr merge "$PR" --auto --squash --match-head-commit "$HEAD_SHA"
+            echo "Patch and minor updates only: merges when CI passes." >> "$GITHUB_STEP_SUMMARY"
+          else
+            # A later push can turn a small update into one that needs a look.
+            if [ "$(gh pr view "$PR" --json autoMergeRequest --jq '.autoMergeRequest != null')" = "true" ]; then
+              gh pr merge "$PR" --disable-auto
+            fi
+            echo "Includes a major or unrecognized update: needs a person." >> "$GITHUB_STEP_SUMMARY"
+          fi
