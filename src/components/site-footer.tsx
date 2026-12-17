@@ -10,7 +10,7 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative border-t border-hairline bg-background/70 backdrop-blur-md">
+    <footer className="relative mt-auto border-t border-hairline bg-background/70 backdrop-blur-md">
       {/* divider-end marks; only shown once the column has outer margin (xl),
           so they never straddle the viewport edge on smaller screens */}
       <Plus className="absolute left-0 top-0 hidden size-3.5 -translate-1/2 text-mark xl:block" />

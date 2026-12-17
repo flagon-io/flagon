@@ -40,7 +40,7 @@ export function DocsShell({
 
       <SiteHeader />
 
-      <div className="mx-auto w-full max-w-7xl border-x border-hairline lg:flex lg:h-[calc(100dvh-4rem)] lg:flex-col lg:overflow-hidden">
+      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col border-x border-hairline lg:h-[calc(100dvh-4rem)] lg:flex-none lg:overflow-hidden">
         <div className="grid grid-cols-1 lg:min-h-0 lg:flex-1 lg:grid-cols-[276px_minmax(0,1fr)] lg:overflow-hidden">
           {/* Mobile: a nav bar docked under the header while the page scrolls. */}
           <MobileSidebar toggleLabel={toggleLabel} tools={tools}>
@@ -67,7 +67,7 @@ export function DocsShell({
         </div>
 
         {/* Slim footer bar, full width across both panes. */}
-        <footer className="border-t border-hairline">
+        <footer className="mt-auto border-t border-hairline">
           <div className="flex flex-col items-center gap-2 px-6 py-4 font-mono text-[11px] uppercase tracking-widest text-subtle sm:flex-row sm:justify-between sm:px-8">
             <p>
               © {year} {site.legalName}
