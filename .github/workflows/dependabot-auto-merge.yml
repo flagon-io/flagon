@@ -28,6 +28,11 @@ jobs:
       # (Read here directly because the repo only allows GitHub-owned actions,
       # which rules out dependabot/fetch-metadata.) Every commit must be
       # Dependabot's own and signed, and every update must be patch or minor.
+      #
+      # Updates to indirect dependencies (mostly security fixes) come without a
+      # semver type. For those we compare the versions in "Bumps [x](...) from
+      # A to B" or "Updates `x` from A to B": the major has to stay the same.
+      # One we can't find the versions of counts as unrecognized.
       - name: Turn auto-merge on or off
         env:
           GH_TOKEN: ${{ github.token }}
@@ -36,10 +41,22 @@ jobs:
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           safe=$(gh api "repos/$GH_REPO/pulls/$PR/commits?per_page=100" --jq '
-            ([.[].commit.message | scan("(?m)^- dependency-name:")] | length) as $updates
-            | ([.[].commit.message | scan("(?m)^  update-type: version-update:semver-(?:patch|minor)\\s*$")] | length) as $small
-            | $updates > 0 and $updates == $small
-              and all(.[]; .author.login == "dependabot[bot]" and .commit.verification.verified)')
+            def major: capture("^v?(?<n>[0-9]+)\\.").n;
+            def small($message):
+              (split("\n")[0] | gsub("[\"\\s]"; "")) as $name
+              | if test("(?m)^  update-type:") then
+                  test("(?m)^  update-type: version-update:semver-(?:patch|minor)\\s*$")
+                elif test("(?m)^  dependency-type: indirect\\s*$") then
+                  [$message
+                    | scan("(?m)^(?:Bumps|Updates) [\\[`]([^\\]`]+)[\\]`](?:\\([^)]*\\))? from ([0-9v][^\\s]*) to ([0-9v][^\\s]*?)\\.?\\s*$")
+                    | select(.[0] == $name)]
+                  | length > 0 and all(.[]; ([.[1] | major] | length) == 1 and [.[1] | major] == [.[2] | major])
+                else false end;
+            length > 0 and all(.[];
+              .author.login == "dependabot[bot]" and .commit.verification.verified
+              and (.commit.message as $message
+                | ($message | split("\n- dependency-name: ")[1:]) as $updates
+                | ($updates | length) > 0 and all($updates[]; small($message))))')
 
           if [ "$safe" = "true" ]; then
             gh pr merge "$PR" --auto --squash --match-head-commit "$HEAD_SHA"
