@@ -591,7 +591,118 @@ export function HighwayArt({ id = "art-highway", className, label }: SceneProps)
   );
 }
 
+/**
+ * A door in the air, for a game about leaving the house: a small home on its
+ * lot, and a portal standing open on the lawn with a ringed planet on the
+ * other side. Stepping stones lead from the front door to it. On hover the
+ * planet comes closer and the drops around the rim jump.
+ */
+export function PortalArt({ id = "art-portal", className, label }: SceneProps) {
+  const ids = artIds(id);
+  const W = 250; // the lot, along x
+  const D = 170; // and along y
+  const T = 10;
+  const x0 = -W / 2;
+  const y0 = -D / 2;
+  // The house, at the back left of the lot, with its ridge along x.
+  const [hx, hy, hw, hd, hh, rise, eave] = [x0 + 18, y0 + 18, 92, 66, 46, 37, 6];
+  const front = hy + hd;
+  const ridge = hy + hd / 2;
+  const top = T + hh;
+  const peak = top + rise;
+  // The portal stands upright, facing the same way as the house.
+  const [px, py, pz, rx, rz] = [x0 + 182, y0 + 92, T + 70, 44, 62];
+  const at = (a: number, k: number): P3 => [px + Math.cos(a) * rx * k, py, pz + Math.sin(a) * rz * k];
+  const ring = (k: number, wobble = 0) =>
+    Array.from({ length: 72 }, (_, i) => {
+      const a = (i / 72) * Math.PI * 2;
+      return at(a, k + wobble * (Math.sin(a * 5 + 0.6) * 0.6 + Math.sin(a * 8 + 2) * 0.4));
+    });
+  const drops: [number, number, number][] = [
+    [2.3, 1.24, 5],
+    [2.05, 1.32, 3],
+    [0.7, 1.26, 4],
+    [-0.35, 1.24, 3],
+  ];
+  const stars: [number, number][] = [[1.2, 0.72], [2.2, 0.66], [3.5, 0.7], [5.4, 0.68], [4.5, 0.76]];
+  const [cx, cy] = iso([px, py, pz]);
+  return (
+    <Art
+      id={id}
+      viewBox={frame([[x0, y0, 0], [x0 + W, y0, 0], [x0 + W, y0 + D, 0], [x0, y0 + D, 0], [px, py, pz + rz * 1.3]])}
+      className={className}
+      label={label}
+      guides={axes([x0 + W, y0 + D, 0])}
+    >
+      <clipPath id={`${id}-door`}>
+        <polygon points={pts(ring(0.9, 0.02))} />
+      </clipPath>
+      <Box at={[x0, y0, 0]} size={[W, D, T]} hatch="left" hatchId={ids.hatch} />
+
+      {/* The house: walls, the gable end, and the slope of roof we can see. */}
+      <Box at={[hx, hy, T]} size={[hw, hd, hh]} hatch="right" hatchId={ids.hatch} />
+      <Face ps={[[hx + hw, hy, top], [hx + hw, front, top], [hx + hw, ridge, peak]]} tone="right" hatch={ids.hatch} />
+      <Face
+        ps={[
+          [hx - eave, front + eave, top - 5],
+          [hx + hw + eave, front + eave, top - 5],
+          [hx + hw + eave, ridge, peak],
+          [hx - eave, ridge, peak],
+        ]}
+      />
+      <Face ps={[[hx + 56, front, T], [hx + 74, front, T], [hx + 74, front, T + 32], [hx + 56, front, T + 32]]} tone="right" />
+      {/* Somebody is home: the lights are on. */}
+      <Face ps={[[hx + 14, front, T + 14], [hx + 38, front, T + 14], [hx + 38, front, T + 31], [hx + 14, front, T + 31]]} tone="accent" ink="accent" />
+      <Line ps={[[hx + 26, front, T + 14], [hx + 26, front, T + 31]]} ink="accent" />
+
+      {/* Stepping stones, from the front door around to the portal. */}
+      {[
+        [hx + 58, front + 14],
+        [hx + 72, front + 32],
+        [hx + 96, front + 42],
+        [hx + 122, front + 40],
+        [hx + 148, front + 28],
+      ].map(([x, y]) => (
+        <Face key={x} ps={[[x, y, T], [x + 14, y, T], [x + 14, y + 10, T], [x, y + 10, T]]} ink="line" />
+      ))}
+
+      {/* The portal: its rim, and what's behind it. */}
+      <polygon
+        points={pts(ring(1.06, 0.05))}
+        fill="var(--art-accent)"
+        stroke="var(--art-node)"
+        strokeWidth={2}
+        vectorEffect="non-scaling-stroke"
+      />
+      <polygon points={pts(ring(0.9, 0.02))} fill="var(--art-node)" />
+      <g clipPath={`url(#${id}-door)`}>
+        {stars.map(([a, k]) => {
+          const [x, y] = iso(at(a, k));
+          return <circle key={a} cx={x} cy={y} r={1.3} fill="var(--art-ink)" />;
+        })}
+        <Move to="scale(1.35)" origin={`${cx}px ${cy}px`}>
+          <g transform={`translate(${cx} ${cy}) rotate(-18)`} strokeWidth={1.25}>
+            <ellipse rx={27} ry={7} fill="none" stroke="var(--art-accent-2)" vectorEffect="non-scaling-stroke" />
+            <circle r={15} fill="var(--art-accent-2-fill)" stroke="var(--art-accent-2)" vectorEffect="non-scaling-stroke" />
+            {/* The near half of the ring passes in front. */}
+            <path d="M-27 0A27 7 0 0 0 27 0" fill="none" stroke="var(--art-accent-2)" vectorEffect="non-scaling-stroke" />
+          </g>
+        </Move>
+      </g>
+      {drops.map(([a, k, size], i) => {
+        const [x, y] = iso(at(a, k));
+        return (
+          <Hop key={a} delay={i * 70}>
+            <circle cx={x} cy={y} r={size} fill="var(--art-accent)" />
+          </Hop>
+        );
+      })}
+    </Art>
+  );
+}
+
 export const SCENES = {
+  portal: PortalArt,
   highway: HighwayArt,
   handbook: HandbookArt,
   open: OpenArt,

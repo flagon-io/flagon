@@ -615,6 +615,19 @@ label[for] {
   --art-lane-4: #4dabf7;
   --art-lane-5: #ff922b;
 }
+.art-exoverse {
+  --art-ink: rgba(241, 242, 255, 0.82);
+  --art-line: rgba(241, 242, 255, 0.34);
+  --art-faint: rgba(241, 242, 255, 0.14);
+  --art-node: #0d0a1c;
+  --art-top: #2a2552;
+  --art-left: #1c1838;
+  --art-right: #12101f;
+  --art-accent: #8dfc5a;
+  --art-accent-fill: #14621f;
+  --art-accent-2: #8d96f0;
+  --art-accent-2-fill: #232048;
+}
 
 /* Slant (lib/slant.ts, components/slant.tsx). One lean for every slanted edge
  * on the site: --tilt is the horizontal run per unit of height, about 8.5
