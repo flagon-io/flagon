@@ -108,6 +108,14 @@ export function SiteFooter() {
           <p>
             © {year} {site.legalName}
           </p>
+          <p className="flex gap-6">
+            <Link href="/terms" className="transition hover:text-foreground">
+              Terms
+            </Link>
+            <Link href="/privacy" className="transition hover:text-foreground">
+              Privacy
+            </Link>
+          </p>
           <p>Built in public · {site.domain}</p>
         </div>
       </div>

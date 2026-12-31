@@ -22,6 +22,8 @@ const PAGES: SearchDoc[] = [
   { title: "Blog", url: "/blog", group: "Pages", description: "Notes from building in public." },
   { title: "Books", url: "/books", group: "Pages", description: "Free books, readable here or as a PDF." },
   { title: "Careers", url: "/careers", group: "Pages", description: "Work at the company we always wanted to work for." },
+  { title: "Terms of Service", url: "/terms", group: "Pages", description: "What you can expect from us, and what we expect from you." },
+  { title: "Privacy Policy", url: "/privacy", group: "Pages", description: "What we know about you, why, and how to take it back." },
   { title: "Not for everyone", url: "/not-for-everyone", group: "Pages", description: "Honest reasons Flagon might be wrong for you." },
 ];
 
