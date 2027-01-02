@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { buttonClasses } from "@/components/button";
-import { ProductMenu } from "@/components/product-rail";
+import { ProductStage } from "@/components/product-menu";
 import { site, isNavGroup } from "@/lib/site";
 import { contactHref } from "@/lib/contact";
 import { KINDS } from "@/lib/products";
@@ -120,8 +120,9 @@ export function MobileNav() {
                   {/* Only while open, so closed menus don't add the drawings to
                       every page. */}
                   {open && (
-                    <ProductMenu
+                    <ProductStage
                       kind={item.kind}
+                      layout="stack"
                       isCurrent={(href) => pathname === href}
                       onNavigate={() => setOpen(false)}
                     />

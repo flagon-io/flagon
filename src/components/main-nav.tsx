@@ -6,13 +6,13 @@ import { usePathname } from "next/navigation";
 import * as NavigationMenu from "@radix-ui/react-navigation-menu";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { ProductMenu } from "@/components/product-rail";
+import { ProductMegaMenu } from "@/components/product-menu";
 import { site, isNavGroup, type NavLink } from "@/lib/site";
 
 /**
  * The desktop top navigation, built on Radix NavigationMenu: direct links plus
- * click/keyboard-openable dropdown groups; Products and Games open onto their
- * cards. Radix owns the a11y contract (roles,
+ * click/keyboard-openable dropdown groups; Products and Games open a
+ * full-width stage under the header. Radix owns the a11y contract (roles,
  * aria-expanded, arrow-key roving, Escape, focus that does not jump on hover).
  *
  * Hover-to-open is suppressed so adjacent groups don't fight each other as the
@@ -60,20 +60,23 @@ export function MainNav({ className }: { className?: string }) {
                 <NavigationMenu.Content
                   onPointerEnter={preventHover}
                   onPointerLeave={preventHover}
-                  className="absolute left-0 top-full z-30 pt-2.5"
+                  // The product menus span the page. `fixed` lands them under the
+                  // header wherever they sit in the nav: the header's backdrop
+                  // filter makes it their containing block.
+                  className={
+                    item.kind
+                      ? "mega-menu fixed inset-x-0 top-16.25 z-30 bg-background"
+                      : "absolute left-0 top-full z-30 pt-2.5"
+                  }
                 >
                   {item.kind ? (
-                    <div className="w-max rounded-lg border border-hairline bg-popover p-4 shadow-xl shadow-black/10">
-                      <ProductMenu
-                        kind={item.kind}
-                        all
-                        isCurrent={(href) => pathname === href}
-                        renderLink={(link) => (
-                          <NavigationMenu.Link asChild>{link}</NavigationMenu.Link>
-                        )}
-                        className="product-menu-fixed"
-                      />
-                    </div>
+                    <ProductMegaMenu
+                      kind={item.kind}
+                      isCurrent={(href) => pathname === href}
+                      renderLink={(link) => (
+                        <NavigationMenu.Link asChild>{link}</NavigationMenu.Link>
+                      )}
+                    />
                   ) : (
                     <div className="min-w-52 rounded-lg border border-hairline bg-popover p-1.5 shadow-xl shadow-black/10">
                       {item.sections.map((section, si) => (

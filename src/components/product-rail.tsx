@@ -1,4 +1,4 @@
-import type { ComponentProps, CSSProperties, ReactElement, ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight, Code2, Gamepad2, Globe, Keyboard, Monitor, Plug, Terminal } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -34,8 +34,6 @@ import {
  * cards) and from md up (5:7). Keep the aspects in step with globals.css. */
 const SLANT_NARROW = slantForAspect(3 / 5);
 const SLANT_WIDE = slantForAspect(5 / 7);
-/** The small cards in the site's menus (.product-menu in globals.css). */
-const SLANT_MENU = slantForAspect(4 / 5);
 
 /** How far content keeps clear of the slanted edges, as a fraction of width. */
 const CLEARANCE = 0.08;
@@ -59,7 +57,6 @@ function clearOfSlant(top: number, bottom: number): CSSProperties {
  * on the visible band rather than the card's bounding box. */
 const HEAD = clearOfSlant(0.08, 0.25);
 const FOOT = clearOfSlant(0.7, 0.95);
-const MENU_HEAD = clearOfSlant(0.07, 0.2);
 
 const SURFACE: Record<ProductSurface, { label: string; icon: typeof Globe }> = {
   web: { label: "Web", icon: Globe },
@@ -166,125 +163,6 @@ function OutlineShape({ slant, dashed, className }: { slant: number; dashed: boo
 
 const tileBase =
   "art-host product-rail-clip group relative flex aspect-(--card-aspect) flex-col outline-none motion-safe:transition-transform motion-safe:duration-300";
-
-/**
- * The products or games in the site's menus: the rail's cards, smaller, with
- * just the logo, the drawing, and the status. `renderLink` lets a menu wrap
- * the links in its own link part, and `onNavigate` runs when one is followed. `all` adds a last card that goes
- * to the page listing them.
- */
-export function ProductMenu({
-  kind,
-  all = false,
-  renderLink = (link) => link,
-  isCurrent,
-  onNavigate,
-  className,
-}: {
-  kind: ProductKind;
-  all?: boolean;
-  renderLink?: (link: ReactElement) => ReactNode;
-  isCurrent: (href: string) => boolean;
-  onNavigate?: () => void;
-  className?: string;
-}) {
-  const { items, label, path } = KINDS[kind];
-  const current = (href: string) => (isCurrent(href) ? "page" : undefined);
-  return (
-    <ul
-      className={cn("product-menu flex", className)}
-      style={{ "--n": items.length + (all ? 1 : 0) } as CSSProperties}
-    >
-      {items.map((p) => (
-        <li key={p.id} className="product-menu-slot shrink-0">
-          {renderLink(<MenuTile product={p} aria-current={current(productHref(p))} onClick={onNavigate} />)}
-        </li>
-      ))}
-      {all && (
-        <li className="product-menu-slot shrink-0">
-          {renderLink(
-            <AllTile
-              href={path}
-              label={`All ${label.toLowerCase()}`}
-              aria-current={current(path)}
-              onClick={onNavigate}
-            />,
-          )}
-        </li>
-      )}
-    </ul>
-  );
-}
-
-type TileLinkProps = Omit<ComponentProps<typeof Link>, "href" | "className" | "style" | "children">;
-
-function MenuTile({ product, ...props }: { product: Product } & TileLinkProps) {
-  const { card } = product;
-  const Scene = SCENES[card.scene];
-  return (
-    <Link
-      {...props}
-      href={productHref(product)}
-      className={cn(tileBase, "w-full")}
-      style={{ background: card.background, color: card.ink }}
-    >
-      <div className="relative flex flex-1 flex-col pb-4 pt-5">
-        <div className="flex justify-center" style={MENU_HEAD}>
-          {/* eslint-disable-next-line @next/next/no-img-element -- the product's own published file */}
-          <img
-            src={product.logo.dark}
-            alt={product.name}
-            className="h-7 w-auto"
-            style={{ aspectRatio: product.logo.aspect }}
-          />
-        </div>
-        <div
-          className={cn(
-            card.artClass,
-            "mx-[3%] my-auto motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.04]",
-          )}
-        >
-          <Scene id={`menu-${product.id}`} />
-        </div>
-        <div style={FOOT}>
-          <Tag
-            className="whitespace-nowrap before:border before:border-(--tag) max-sm:px-2 max-sm:tracking-normal"
-            style={{ "--tag": card.accent, color: card.accent } as CSSProperties}
-          >
-            {product.status}
-          </Tag>
-        </div>
-      </div>
-      <OutlineShape
-        slant={SLANT_MENU}
-        dashed={false}
-        className="text-white/10 transition-colors group-hover:text-white/40 group-focus-visible:text-brand"
-      />
-    </Link>
-  );
-}
-
-function AllTile({ href, label, ...props }: { href: string; label: string } & TileLinkProps) {
-  return (
-    <Link {...props} href={href} className={cn(tileBase, "w-full text-foreground")}>
-      <div className="relative flex flex-1 flex-col justify-end pb-4" style={FOOT}>
-        <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-medium group-hover:text-brand">
-          {label}
-          <ArrowRight
-            className="size-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5"
-            strokeWidth={2}
-            aria-hidden
-          />
-        </span>
-      </div>
-      <OutlineShape
-        slant={SLANT_MENU}
-        dashed
-        className="text-mark transition-colors group-hover:text-brand group-focus-visible:text-brand"
-      />
-    </Link>
-  );
-}
 
 function ProductTile({ product }: { product: Product }) {
   const { card } = product;
