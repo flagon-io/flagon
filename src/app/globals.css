@@ -564,6 +564,30 @@ label[for] {
   margin-left: calc(var(--card-w) * var(--slant) * -1 + var(--gap));
 }
 
+/* The same cards, smaller, in the site's menus (ProductMenu). By default they
+ * share their container's width; .product-menu-fixed gives them a set size, for
+ * the header's dropdowns, which are as wide as what's in them. */
+.product-menu {
+  container-type: inline-size;
+  --card-aspect: 4 / 5;
+  --slant: calc(var(--tilt) * 5 / 4);
+  --gap: 0.625rem;
+  --card-w: min(
+    13rem,
+    calc((100cqw - (var(--n) - 1) * var(--gap)) / (var(--n) - var(--slant) * (var(--n) - 1)))
+  );
+}
+.product-menu-fixed {
+  container-type: normal;
+  --card-w: 13rem;
+}
+.product-menu-slot {
+  width: var(--card-w);
+}
+.product-menu-slot + .product-menu-slot {
+  margin-left: calc(var(--card-w) * var(--slant) * -1 + var(--gap));
+}
+
 /* Line art that answers the pointer (components/art/scenes.tsx). Parts in a
  * <Move> ease to their --to transform while the drawing's host (.art-host: a
  * card, a split, a cover) is hovered or has focus, with a little overshoot so

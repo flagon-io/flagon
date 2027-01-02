@@ -37,9 +37,11 @@ export type NavLink = {
   external?: boolean;
   icon?: IconType;
 };
-/** A dropdown: sections of links, rendered with a divider between sections. */
+/** A dropdown: sections of links, rendered with a divider between sections.
+ * With a `kind`, the menus show that kind's product cards instead. */
 export type NavGroup = {
   label: string;
+  kind?: ProductKind;
   sections: readonly (readonly NavLink[])[];
 };
 export type NavItem = NavLink | NavGroup;
@@ -52,6 +54,7 @@ function listNav(kind: ProductKind, icon: IconType): NavItem {
   if (items.length === 0) return { label, href: path };
   return {
     label,
+    kind,
     sections: [
       items.map((p) => ({ label: p.name, href: productHref(p), icon })),
       [{ label: `All ${label.toLowerCase()}`, href: path, icon: LayoutGrid }],

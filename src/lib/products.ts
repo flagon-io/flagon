@@ -5,9 +5,9 @@ import type { SceneName } from "@/components/art/scenes";
  * thing, with its own site, docs, and brand. This site gives each a page of its
  * own, at /products/<id> or /games/<id>, told in the company's voice (why we're building it, how it
  * works, how it's priced), and then sends people on to the product itself.
- * Adding one is one object in the CATALOG array, with its `kind`: the home
- * page, the products and games pages, its landing page, and the nav all read
- * from here.
+ * Adding one is one object in the CATALOG array, with its `kind`: the nav,
+ * the products and games pages, its landing page, and the footer all read from
+ * here.
  */
 
 /** A friendly way into the product, out on its own site. */

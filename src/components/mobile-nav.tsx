@@ -5,8 +5,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { buttonClasses } from "@/components/button";
+import { ProductMenu } from "@/components/product-rail";
 import { site, isNavGroup } from "@/lib/site";
 import { contactHref } from "@/lib/contact";
+import { KINDS } from "@/lib/products";
 
 /**
  * Small-screen navigation: an accessible disclosure. The button owns
@@ -98,6 +100,35 @@ export function MobileNav() {
             </Link>
           </div>
           {site.nav.map((item) => {
+            if (isNavGroup(item) && item.kind) {
+              const all = KINDS[item.kind];
+              return (
+                <div key={item.label} className="my-3">
+                  <div className="flex items-center justify-between px-2 pb-1">
+                    <p className="font-mono text-[10px] uppercase tracking-widest text-subtle">
+                      {item.label}
+                    </p>
+                    <Link
+                      href={all.path}
+                      aria-current={pathname === all.path ? "page" : undefined}
+                      onClick={() => setOpen(false)}
+                      className="rounded-md py-1.5 text-sm font-medium text-brand outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                    >
+                      All {item.label.toLowerCase()}
+                    </Link>
+                  </div>
+                  {/* Only while open, so closed menus don't add the drawings to
+                      every page. */}
+                  {open && (
+                    <ProductMenu
+                      kind={item.kind}
+                      isCurrent={(href) => pathname === href}
+                      onNavigate={() => setOpen(false)}
+                    />
+                  )}
+                </div>
+              );
+            }
             if (isNavGroup(item)) {
               return (
                 <div key={item.label} className="mt-3 first:mt-0">

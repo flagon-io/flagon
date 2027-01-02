@@ -6,11 +6,13 @@ import { usePathname } from "next/navigation";
 import * as NavigationMenu from "@radix-ui/react-navigation-menu";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { ProductMenu } from "@/components/product-rail";
 import { site, isNavGroup, type NavLink } from "@/lib/site";
 
 /**
  * The desktop top navigation, built on Radix NavigationMenu: direct links plus
- * click/keyboard-openable dropdown groups. Radix owns the a11y contract (roles,
+ * click/keyboard-openable dropdown groups; Products and Games open onto their
+ * cards. Radix owns the a11y contract (roles,
  * aria-expanded, arrow-key roving, Escape, focus that does not jump on hover).
  *
  * Hover-to-open is suppressed so adjacent groups don't fight each other as the
@@ -60,18 +62,32 @@ export function MainNav({ className }: { className?: string }) {
                   onPointerLeave={preventHover}
                   className="absolute left-0 top-full z-30 pt-2.5"
                 >
-                  <div className="min-w-52 rounded-lg border border-hairline bg-popover p-1.5 shadow-xl shadow-black/10">
-                    {item.sections.map((section, si) => (
-                      <div
-                        key={si}
-                        className={cn(si > 0 && "mt-1.5 border-t border-hairline pt-1.5")}
-                      >
-                        {section.map((link) => (
-                          <DropdownLink key={link.href} link={link} active={isActive} />
-                        ))}
-                      </div>
-                    ))}
-                  </div>
+                  {item.kind ? (
+                    <div className="w-max rounded-lg border border-hairline bg-popover p-4 shadow-xl shadow-black/10">
+                      <ProductMenu
+                        kind={item.kind}
+                        all
+                        isCurrent={(href) => pathname === href}
+                        renderLink={(link) => (
+                          <NavigationMenu.Link asChild>{link}</NavigationMenu.Link>
+                        )}
+                        className="product-menu-fixed"
+                      />
+                    </div>
+                  ) : (
+                    <div className="min-w-52 rounded-lg border border-hairline bg-popover p-1.5 shadow-xl shadow-black/10">
+                      {item.sections.map((section, si) => (
+                        <div
+                          key={si}
+                          className={cn(si > 0 && "mt-1.5 border-t border-hairline pt-1.5")}
+                        >
+                          {section.map((link) => (
+                            <DropdownLink key={link.href} link={link} active={isActive} />
+                          ))}
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </NavigationMenu.Content>
               </NavigationMenu.Item>
             );
