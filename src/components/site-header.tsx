@@ -21,13 +21,13 @@ export function SiteHeader() {
             <span className="text-[15px] font-semibold tracking-tight">Flagon</span>
           </Link>
 
-          <MainNav className="hidden md:flex" />
+          <MainNav className="hidden lg:flex" />
         </div>
 
         <div className="flex items-center gap-2 sm:gap-3">
           <Search />
           <ThemeToggle />
-          <div className="hidden md:block">
+          <div className="hidden lg:block">
             <Link
               href={contactHref("project")}
               className={buttonClasses({ variant: "default", size: "sm" })}

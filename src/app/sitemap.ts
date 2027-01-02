@@ -3,7 +3,7 @@ import { site } from "@/lib/site";
 import { listHandbookSlugs } from "@/lib/handbook";
 import { getAllPosts } from "@/lib/blog";
 import { chapterHref, getBooks } from "@/lib/books";
-import { PRODUCTS, productHref } from "@/lib/products";
+import { CATALOG, productHref } from "@/lib/products";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = site.url;
@@ -17,6 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/books",
     "/careers",
     "/products",
+    "/games",
     "/not-for-everyone",
     "/media",
     "/people",
@@ -41,7 +42,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: p.date ? new Date(p.date) : now,
   }));
 
-  const products = PRODUCTS.map((p) => ({
+  const products = CATALOG.map((p) => ({
     url: `${base}${productHref(p)}`,
     lastModified: now,
   }));

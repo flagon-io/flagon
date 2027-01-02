@@ -4,7 +4,7 @@ import { LinkedinIcon } from "@/components/linkedin-icon";
 import { Logo } from "@/components/logo";
 import { Plus } from "@/components/plus";
 import { site } from "@/lib/site";
-import { PRODUCTS, productHref } from "@/lib/products";
+import { KINDS, productHref } from "@/lib/products";
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
@@ -16,9 +16,9 @@ export function SiteFooter() {
       <Plus className="absolute left-0 top-0 hidden size-3.5 -translate-1/2 text-mark xl:block" />
       <Plus className="absolute right-0 top-0 hidden size-3.5 translate-x-1/2 -translate-y-1/2 text-mark xl:block" />
 
-      <div className="mx-auto grid w-full max-w-7xl grid-cols-2 gap-8 px-6 py-12 sm:grid-cols-4">
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-2 gap-8 px-6 py-12 sm:grid-cols-3 lg:grid-cols-[1.6fr_repeat(5,1fr)]">
         {/* brand */}
-        <div className="col-span-2 sm:col-span-1">
+        <div className="col-span-2 sm:col-span-3 lg:col-span-1">
           <Link
             href="/"
             className="inline-flex items-center gap-2.5 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-brand"
@@ -65,23 +65,28 @@ export function SiteFooter() {
         <FooterCol title="Studio">
           <FooterLink href="/work">Work with us</FooterLink>
           <FooterLink href="/work#rates">Rates</FooterLink>
-          {PRODUCTS.map((p) => (
-            <FooterLink key={p.id} href={productHref(p)}>
-              {p.name}
-            </FooterLink>
-          ))}
-          <FooterLink href="/products">
-            {PRODUCTS.length > 0 ? "All products" : "What's brewing"}
-          </FooterLink>
+          <FooterLink href="/careers">Careers</FooterLink>
+          <FooterLink href="/contact">Contact</FooterLink>
         </FooterCol>
+
+        {Object.values(KINDS).map(({ label, path, items }) => (
+          <FooterCol key={path} title={label}>
+            {items.map((p) => (
+              <FooterLink key={p.id} href={productHref(p)}>
+                {p.name}
+              </FooterLink>
+            ))}
+            <FooterLink href={path}>
+              {items.length > 0 ? `All ${label.toLowerCase()}` : "What's brewing"}
+            </FooterLink>
+          </FooterCol>
+        ))}
 
         <FooterCol title="Company">
           <FooterLink href="/about">About</FooterLink>
           <FooterLink href="/people">People</FooterLink>
           <FooterLink href="/handbook">Handbook</FooterLink>
           <FooterLink href="/media">Media</FooterLink>
-          <FooterLink href="/careers">Careers</FooterLink>
-          <FooterLink href="/contact">Contact</FooterLink>
           <FooterLink href="/handbook/brand-overview">Brand</FooterLink>
         </FooterCol>
 

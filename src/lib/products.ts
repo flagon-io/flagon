@@ -1,12 +1,13 @@
 import type { SceneName } from "@/components/art/scenes";
 
 /**
- * The products Flagon, Inc. builds. Each one is its own thing, with its own
- * site, docs, and brand. This site gives each a page of its own at
- * /products/<id>, told in the company's voice (why we're building it, how it
+ * What Flagon, Inc. builds: software products and games. Each one is its own
+ * thing, with its own site, docs, and brand. This site gives each a page of its
+ * own, at /products/<id> or /games/<id>, told in the company's voice (why we're building it, how it
  * works, how it's priced), and then sends people on to the product itself.
- * Adding a product is one object in the PRODUCTS array: the home page, the
- * products page, its landing page, and the nav all read from here.
+ * Adding one is one object in the CATALOG array, with its `kind`: the home
+ * page, the products and games pages, its landing page, and the nav all read
+ * from here.
  */
 
 /** A friendly way into the product, out on its own site. */
@@ -32,9 +33,13 @@ export type ProductStep = { title: string; body: string };
 export type ProductFeature = { title: string; body: string };
 export type ProductSectionHeader = { title: string; lead: string };
 
+/** Software people use, or a game people play. They're listed separately. */
+export type ProductKind = "product" | "game";
+
 export type Product = {
-  /** Stable key, used for the landing page URL (/products/<id>). */
+  /** Stable key, used for the landing page URL (/products/<id>, /games/<id>). */
   id: string;
+  kind: ProductKind;
   name: string;
   /** The product's own site; the main way out from its landing page. */
   url: string;
@@ -79,7 +84,7 @@ export type Product = {
     artClass: string;
   };
 
-  /** The landing page. Everything below is only shown at /products/<id>. */
+  /** The landing page. Everything below is only shown there. */
   page: {
     /** The one sentence that says why the product exists. */
     pitch: string;
@@ -105,12 +110,13 @@ export type Product = {
  * what's brewing, and the nav and footer point at /products instead), so a
  * product can be taken off without breaking anything.
  *
- * Newest first: a new product goes at the top, so it leads the rail, the nav,
- * and the footer.
+ * Newest first: a new product or game goes at the top, so it leads the rail,
+ * the nav, and the footer.
  */
-export const PRODUCTS: Product[] = [
+export const CATALOG: Product[] = [
   {
     id: "chat",
+    kind: "product",
     name: "Flagon Chat",
     url: "https://flagon.chat",
     domain: "flagon.chat",
@@ -217,6 +223,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "cask",
+    kind: "product",
     name: "Cask",
     url: "https://cask.flagon.io",
     domain: "cask.flagon.io",
@@ -323,6 +330,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "exoverse",
+    kind: "game",
     name: "Exoverse",
     url: "https://exoverse.io",
     domain: "exoverse.io",
@@ -429,6 +437,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "riffover",
+    kind: "game",
     name: "Riffover",
     url: "https://www.riffover.com",
     domain: "riffover.com",
@@ -535,11 +544,25 @@ export const PRODUCTS: Product[] = [
   },
 ];
 
-export function getProduct(id: string): Product | undefined {
-  return PRODUCTS.find((p) => p.id === id);
+/** The two lists, each with the page that introduces it. */
+export const KINDS: Record<ProductKind, { label: string; path: string; items: Product[] }> = {
+  product: {
+    label: "Products",
+    path: "/products",
+    items: CATALOG.filter((p) => p.kind === "product"),
+  },
+  game: {
+    label: "Games",
+    path: "/games",
+    items: CATALOG.filter((p) => p.kind === "game"),
+  },
+};
+
+export function getProduct(kind: ProductKind, id: string): Product | undefined {
+  return KINDS[kind].items.find((p) => p.id === id);
 }
 
 /** The product's page on this site. */
 export function productHref(p: Product): string {
-  return `/products/${p.id}`;
+  return `${KINDS[p.kind].path}/${p.id}`;
 }

@@ -3,6 +3,7 @@ import {
   BookOpen,
   Boxes,
   FlaskConical,
+  Gamepad2,
   Info,
   LayoutGrid,
   Megaphone,
@@ -11,7 +12,7 @@ import {
 } from "lucide-react";
 import { SiDiscord, SiGithub } from "@icons-pack/react-simple-icons";
 import { LinkedinIcon } from "@/components/linkedin-icon";
-import { PRODUCTS, productHref } from "@/lib/products";
+import { KINDS, productHref, type ProductKind } from "@/lib/products";
 
 /**
  * Single source of truth for the company's identity and top-level navigation.
@@ -43,28 +44,30 @@ export type NavGroup = {
 };
 export type NavItem = NavLink | NavGroup;
 
+/** A dropdown into each product's (or game's) page. Until the first one ships
+ * there's nothing to drop down to, so it's a plain link to the page that shows
+ * what's brewing. */
+function listNav(kind: ProductKind, icon: IconType): NavItem {
+  const { label, path, items } = KINDS[kind];
+  if (items.length === 0) return { label, href: path };
+  return {
+    label,
+    sections: [
+      items.map((p) => ({ label: p.name, href: productHref(p), icon })),
+      [{ label: `All ${label.toLowerCase()}`, href: path, icon: LayoutGrid }],
+    ],
+  };
+}
+
 /**
  * Top nav is studio-shaped: client work comes first, since that's how Flagon
- * pays its way today. Products follow as a dropdown into each one's page here,
- * which then links out; the handbook, blog, and company pages come after.
+ * pays its way today. Products and games follow, each a dropdown into its pages
+ * here, which then link out; the handbook, blog, and company pages come after.
  */
 const nav: readonly NavItem[] = [
   { label: "Work with us", href: "/work" },
-  // Until the first product ships there's nothing to drop down to, so it's a
-  // plain link to the page that shows what's brewing.
-  PRODUCTS.length > 0
-    ? {
-        label: "Products",
-        sections: [
-          PRODUCTS.map((p) => ({
-            label: p.name,
-            href: productHref(p),
-            icon: Package,
-          })),
-          [{ label: "All products", href: "/products", icon: LayoutGrid }],
-        ],
-      }
-    : { label: "Products", href: "/products" },
+  listNav("product", Package),
+  listNav("game", Gamepad2),
   { label: "Blog", href: "/blog" },
   {
     label: "Company",
@@ -99,7 +102,7 @@ export const site = {
   url: "https://www.flagon.io",
   tagline: "We build good software, in the open.",
   description:
-    "Flagon, Inc. is a small, independent software studio. We build software for clients and products of our own, and we run the company in the open: the handbook, the rates, and the way we decide are all public.",
+    "Flagon, Inc. is a small, independent software studio. We build software for clients, make products and games of our own, and we run the company in the open: the handbook, the rates, and the way we decide are all public.",
   links,
   nav,
 } as const;

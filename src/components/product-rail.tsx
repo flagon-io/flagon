@@ -7,9 +7,11 @@ import { slantForAspect } from "@/lib/slant";
 import { Tag } from "@/components/slant";
 import { FlagonMark } from "@/brand/flagon-mark";
 import {
-  PRODUCTS,
+  CATALOG,
+  KINDS,
   productHref,
   type Product,
+  type ProductKind,
   type ProductSurface,
 } from "@/lib/products";
 
@@ -57,22 +59,6 @@ function clearOfSlant(top: number, bottom: number): CSSProperties {
 const HEAD = clearOfSlant(0.08, 0.25);
 const FOOT = clearOfSlant(0.7, 0.95);
 
-/** Nothing has shipped yet, so the rail leads with what's brewing. */
-const BREWING = PRODUCTS.length === 0;
-
-/** The next, unannounced product, held in place on the rail. While the first
- * is brewing, its own card stands in for "Next up". Just one, so the real
- * products keep enough width for their cards. */
-const PLACEHOLDERS = [
-  BREWING
-    ? { key: "later", label: "After that", note: "Still a sketch on a whiteboard." }
-    : { key: "next", label: "Next up", note: "In the workshop. We'll show it when it's ready." },
-];
-
-/** Every card on the rail: the products (or the one brewing), the
- * placeholders, and the invitation. */
-const COUNT = Math.max(PRODUCTS.length, 1) + PLACEHOLDERS.length + 1;
-
 const SURFACE: Record<ProductSurface, { label: string; icon: typeof Globe }> = {
   web: { label: "Web", icon: Globe },
   git: { label: "Git", icon: Terminal },
@@ -83,37 +69,47 @@ const SURFACE: Record<ProductSurface, { label: string; icon: typeof Globe }> = {
   controller: { label: "Controllers", icon: Gamepad2 },
 };
 
-export function ProductRail({ className }: { className?: string }) {
+/** Everything we make, or just our products or our games with `kind`. */
+export function ProductRail({ kind, className }: { kind?: ProductKind; className?: string }) {
+  const items = kind ? KINDS[kind].items : CATALOG;
+  // Nothing has shipped yet, so the rail leads with what's brewing.
+  const brewing = items.length === 0;
+  // The next, unannounced one, held in place on the rail. While the first is
+  // brewing, its own card stands in for "Next up". Just one, so the real
+  // products keep enough width for their cards.
+  const placeholder = brewing
+    ? { label: "After that", note: "Still a sketch on a whiteboard." }
+    : { label: "Next up", note: "In the workshop. We'll show it when it's ready." };
+  // The products (or the one brewing), the placeholder, and the invitation.
+  const count = Math.max(items.length, 1) + 2;
   return (
     <div
       role="region"
-      aria-label="Our products"
+      aria-label={kind ? `Our ${KINDS[kind].label.toLowerCase()}` : "Our products and games"}
       tabIndex={0}
       // Card width and overlap are worked out in CSS from the rail's own
       // width (.product-rail in globals.css), so the row fills on wide screens
       // and swipes on phones.
-      style={{ "--n": COUNT } as CSSProperties}
+      style={{ "--n": count } as CSSProperties}
       className={cn(
         "product-rail flex scroll-px-6 snap-x sm:scroll-px-8 snap-mandatory overflow-x-auto overscroll-x-contain px-6 pb-6 pt-2 md:pb-14 outline-none scrollbar-thin focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand sm:px-8",
         className,
       )}
     >
       <ul className="flex">
-        {BREWING && (
+        {brewing && (
           <Slot>
             <BrewingTile />
           </Slot>
         )}
-        {PRODUCTS.map((p) => (
+        {items.map((p) => (
           <Slot key={p.id}>
             <ProductTile product={p} />
           </Slot>
         ))}
-        {PLACEHOLDERS.map((p) => (
-          <Slot key={p.key}>
-            <PlaceholderTile label={p.label} note={p.note} />
-          </Slot>
-        ))}
+        <Slot>
+          <PlaceholderTile label={placeholder.label} note={placeholder.note} />
+        </Slot>
         <Slot>
           <JoinTile />
         </Slot>

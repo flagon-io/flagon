@@ -16,6 +16,12 @@ const nextConfig: NextConfig = {
         destination: "/handbook/priced-close-to-cost",
         permanent: true,
       },
+      // Games have a section of their own now.
+      ...["exoverse", "riffover"].map((id) => ({
+        source: `/products/${id}`,
+        destination: `/games/${id}`,
+        permanent: true,
+      })),
       // Partnerships folded into client work.
       { source: "/partnerships", destination: "/work", permanent: false },
       // Product pages live on each product's own site, so these old paths land

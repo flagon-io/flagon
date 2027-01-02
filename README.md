@@ -26,7 +26,7 @@ npm run typecheck
 ## What's in here
 
 - **Company site**: home, about, careers, people, teams, and the rest of the public pages.
-- **Products** (`/products`): the portfolio. Each product is one entry in [`src/lib/products.ts`](src/lib/products.ts) and links out to its own site.
+- **Products** (`/products`) and **games** (`/games`): what we make. Each is one entry in [`src/lib/products.ts`](src/lib/products.ts) and links out to its own site.
 - **The handbook** (`/handbook`): the company's operating manual and source of truth, around 90 MDX pages, including the brand guidelines (`/brand` redirects into it).
 - **The blog** (`/blog`).
 
@@ -37,7 +37,7 @@ content/
   handbook/          # the company handbook: <folder>/<slug>.mdx, flat URLs
   blog/              # blog posts, one .mdx per post
 src/
-  app/               # routes (home, /about, /products, /handbook, /blog, ...)
+  app/               # routes (home, /about, /products, /games, /handbook, /blog, ...)
   brand/             # the Flagon mark (SVG component)
   components/        # site chrome and MDX rendering
   lib/               # content loaders and config (handbook.ts, blog.ts, products.ts, site.ts)

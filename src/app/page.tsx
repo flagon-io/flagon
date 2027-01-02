@@ -5,6 +5,7 @@ import { Frame } from "@/components/frame";
 import { HexField } from "@/components/hex-field";
 import { FlagonPour } from "@/components/flagon-pour";
 import { ProductRail } from "@/components/product-rail";
+import { KINDS } from "@/lib/products";
 import { Section, SectionHeader, GUTTER } from "@/components/section";
 import { Cta } from "@/components/cta";
 import { ArtCard } from "@/components/art-card";
@@ -50,8 +51,8 @@ export default function Home() {
           style={{ animationDelay: "180ms" }}
         >
           {site.legalName} is a small, independent software studio. We build
-          software for clients, brew products of our own, and run the whole
-          company where you can see it: the handbook, the rates, and the way
+          software for clients, brew products and games of our own, and run the
+          whole company where you can see it: the handbook, the rates, and the way
           we decide.
         </p>
 
@@ -115,20 +116,23 @@ export default function Home() {
       <Section divider>
         <SectionHeader
           title="In the workshop."
-          lead="Client work pays the bills and shows us what's missing. Our own products grow out of it, each with its own team and room to grow."
+          lead="Client work pays the bills and shows us what's missing. Our own products and games come from the same workshop, each with its own team and room to grow."
         />
         <ProductRail className="mt-8" />
-        <div className="mt-4 px-6 sm:px-8">
-          <Link
-            href="/products"
-            className="group inline-flex items-center gap-1.5 text-sm font-medium text-brand"
-          >
-            See everything we make
-            <ArrowRight
-              className="size-4 transition-transform group-hover:translate-x-0.5"
-              strokeWidth={2}
-            />
-          </Link>
+        <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 px-6 sm:px-8">
+          {Object.values(KINDS).map(({ label, path }) => (
+            <Link
+              key={path}
+              href={path}
+              className="group inline-flex items-center gap-1.5 text-sm font-medium text-brand"
+            >
+              See our {label.toLowerCase()}
+              <ArrowRight
+                className="size-4 transition-transform group-hover:translate-x-0.5"
+                strokeWidth={2}
+              />
+            </Link>
+          ))}
         </div>
       </Section>
 

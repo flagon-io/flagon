@@ -2,7 +2,7 @@ import "server-only";
 import { getHandbookSections } from "@/lib/handbook";
 import { getAllPosts } from "@/lib/blog";
 import { chapterHref, chapterLabel, getBooks } from "@/lib/books";
-import { PRODUCTS, productHref } from "@/lib/products";
+import { CATALOG, productHref } from "@/lib/products";
 
 /** One searchable entry in the site-wide command palette. */
 export type SearchDoc = {
@@ -17,7 +17,8 @@ export type SearchDoc = {
 const PAGES: SearchDoc[] = [
   { title: "Home", url: "/", group: "Pages", description: "Flagon, Inc.: a small company that builds products in the open." },
   { title: "About", url: "/about", group: "Pages", description: "Who we are and why we do it this way." },
-  { title: "Products", url: "/products", group: "Pages", description: "What we make, and what's brewing." },
+  { title: "Products", url: "/products", group: "Pages", description: "The software we build, and what's brewing." },
+  { title: "Games", url: "/games", group: "Pages", description: "The games we make, and what's next." },
   { title: "Handbook", url: "/handbook", group: "Pages", description: "How the whole company works, in the open." },
   { title: "Blog", url: "/blog", group: "Pages", description: "Notes from building in public." },
   { title: "Books", url: "/books", group: "Pages", description: "Free books, readable here or as a PDF." },
@@ -46,7 +47,7 @@ export async function getSearchIndex(): Promise<SearchDoc[]> {
     description: p.description,
   }));
 
-  const products: SearchDoc[] = PRODUCTS.map((p) => ({
+  const products: SearchDoc[] = CATALOG.map((p) => ({
     title: p.name,
     url: productHref(p),
     group: "Pages" as const,
