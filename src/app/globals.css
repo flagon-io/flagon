@@ -615,6 +615,32 @@ label[for] {
   --art-lane-4: #4dabf7;
   --art-lane-5: #ff922b;
 }
+.art-chat {
+  --art-ink: rgba(242, 244, 244, 0.82);
+  --art-line: rgba(242, 244, 244, 0.34);
+  --art-faint: rgba(242, 244, 244, 0.14);
+  --art-node: #090b0c;
+  --art-top: #17403d;
+  --art-left: #102c2a;
+  --art-right: #0b1c1b;
+  --art-accent: #2dd4bf;
+  --art-accent-fill: #0b5f5a;
+  --art-accent-2: rgba(242, 244, 244, 0.5);
+  --art-accent-2-fill: #102c2a;
+}
+.art-cask {
+  --art-ink: rgba(250, 249, 246, 0.82);
+  --art-line: rgba(250, 249, 246, 0.34);
+  --art-faint: rgba(250, 249, 246, 0.14);
+  --art-node: #0b0c0e;
+  --art-top: #3a291e;
+  --art-left: #241a14;
+  --art-right: #16110e;
+  --art-accent: #ff9955;
+  --art-accent-fill: #7a3f18;
+  --art-accent-2: #fff0d0;
+  --art-accent-2-fill: #3a291e;
+}
 .art-exoverse {
   --art-ink: rgba(241, 242, 255, 0.82);
   --art-line: rgba(241, 242, 255, 0.34);

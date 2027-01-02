@@ -14,7 +14,7 @@ import { PRODUCTS } from "@/lib/products";
 export const metadata: Metadata = {
   title: "Products",
   description:
-    "The products Flagon, Inc. builds, each with its own site and its own team, held to the same standard. Riffover is a rhythm game that plays along with the music app you already use, and Exoverse is a story game on the real earth, and past it.",
+    "The products Flagon, Inc. builds, each with its own site and its own team, held to the same standard. Flagon Chat is one chat app for work and everyone else, Cask is a media server you run at home, Exoverse is a story game on the real earth, and past it, and Riffover is a rhythm game that plays along with the music app you already use.",
 };
 
 const TRAITS: { title: string; body: string; art: SceneName }[] = [
@@ -26,7 +26,7 @@ const TRAITS: { title: string; body: string; art: SceneName }[] = [
   {
     title: "Its own thing",
     art: "panels",
-    body: "Every product gets its own name, site, and brand, and a small team that owns it end to end. Flagon is the company behind it, not a logo stamped on top.",
+    body: "Every product gets its own site and brand, and a small team that owns it end to end. Flagon is the company behind it, not a logo stamped on top.",
   },
   {
     title: "Open by default",

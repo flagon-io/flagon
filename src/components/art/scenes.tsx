@@ -701,7 +701,153 @@ export function PortalArt({ id = "art-portal", className, label }: SceneProps) {
   );
 }
 
+/**
+ * Messages from different workspaces, for a chat app that holds all of them:
+ * speech bubbles standing one behind another on a single base. The nearest
+ * one is waiting for a yes. On hover they hop, back to front.
+ */
+export function MessagesArt({ id = "art-messages", className, label }: SceneProps) {
+  const ids = artIds(id);
+  const W = 190;
+  const D = 200;
+  const T = 10;
+  const x0 = -W / 2;
+  const y0 = -D / 2;
+  const depth = 12; // how thick a bubble is, along y
+  // Back to front: [x, y, width, height, how far it floats above the base].
+  const bubbles: [number, number, number, number, number][] = [
+    [x0 + 64, y0 + 24, 104, 62, 74],
+    [x0 + 14, y0 + 84, 112, 54, 46],
+    [x0 + 58, y0 + 148, 118, 66, 24],
+  ];
+  return (
+    <Art
+      id={id}
+      viewBox={frame([[x0, y0, 0], [x0 + W, y0, 0], [x0 + W, y0 + D, 0], [x0, y0 + D, 0], [x0 + 64, y0 + 24, 160], [x0 + 168, y0 + 24, 160]])}
+      className={className}
+      label={label}
+      guides={axes([x0 + W, y0 + D, 0])}
+    >
+      <Box at={[x0, y0, 0]} size={[W, D, T]} hatch="left" hatchId={ids.hatch} />
+      {bubbles.map(([x, y, w, h, up], i) => {
+        const last = i === bubbles.length - 1;
+        const ink = last ? "accent" : "ink";
+        const front = y + depth;
+        const z = T + up;
+        const top = z + h;
+        return (
+          <g key={y}>
+            {/* Where it stands on the base. */}
+            <Face ps={[[x, y, T], [x + w, y, T], [x + w, front, T], [x, front, T]]} tone="none" ink="line" dashed />
+            <Hop delay={i * 90}>
+              {/* The tail's side, then the slab, then its face with the tail. */}
+              <Face ps={[[x + 16, front, z - 16], [x + 34, front, z], [x + 34, y, z], [x + 16, y, z - 16]]} tone="right" ink={ink} />
+              <Face ps={[[x + w, y, z], [x + w, front, z], [x + w, front, top], [x + w, y, top]]} tone="right" ink={ink} hatch={ids.hatch} />
+              <Face ps={[[x, y, top], [x + w, y, top], [x + w, front, top], [x, front, top]]} ink={ink} />
+              <Face
+                ps={[
+                  [x, front, top],
+                  [x + w, front, top],
+                  [x + w, front, z],
+                  [x + 34, front, z],
+                  [x + 16, front, z - 16],
+                  [x + 16, front, z],
+                  [x, front, z],
+                ]}
+                tone="left"
+                ink={ink}
+              />
+              <OnFace face="left" origin={[x + 12, front, top - 13]}>
+                <TextLines width={w - 28} lines={last ? 2 : 3} gap={9} />
+              </OnFace>
+              {/* The one that needs you: yes, or not now. */}
+              {last && (
+                <>
+                  <Face ps={[[x + 12, front, z + 24], [x + 52, front, z + 24], [x + 52, front, z + 9], [x + 12, front, z + 9]]} tone="accent" ink="accent" />
+                  <Line ps={[[x + 26, front, z + 17], [x + 30, front, z + 13], [x + 38, front, z + 20]]} ink="accent" width={1.5} />
+                  <Face ps={[[x + 60, front, z + 24], [x + 100, front, z + 24], [x + 100, front, z + 9], [x + 60, front, z + 9]]} tone="none" ink="line" />
+                </>
+              )}
+            </Hop>
+          </g>
+        );
+      })}
+    </Art>
+  );
+}
+
+/**
+ * A shelf of movies on a server at home: cases standing in a row on top of a
+ * small machine with its drive bays showing. On hover the one picked for
+ * tonight slides up out of the row.
+ */
+export function ShelfArt({ id = "art-shelf", className, label }: SceneProps) {
+  const ids = artIds(id);
+  const W = 230;
+  const D = 110;
+  const H = 54; // the server
+  const x0 = -W / 2;
+  const y0 = -D / 2;
+  const front = y0 + D;
+  const deep = 74; // a case, along y
+  const cy = y0 + 18;
+  const cf = cy + deep;
+  // Cases, left to right: [thickness, height]. The picked one is thicker.
+  const cases: [number, number][] = [
+    [14, 92], [14, 92], [20, 100], [14, 88], [14, 92], [26, 100], [14, 92], [18, 96], [14, 88], [14, 92],
+  ];
+  const picked = 5;
+  const xs = cases.map((_, i) => x0 + 20 + cases.slice(0, i).reduce((sum, [t]) => sum + t + 3, 0));
+  return (
+    <Art
+      id={id}
+      viewBox={frame([[x0, y0, 0], [x0 + W, y0, 0], [x0 + W, front, 0], [x0, front, 0], [x0 + 20, cy, H + 104], [xs[picked], cy, H + 130]])}
+      className={className}
+      label={label}
+      guides={axes([x0 + W, front, 0])}
+    >
+      <Box at={[x0, y0, 0]} size={[W, D, H]} hatch="right" hatchId={ids.hatch} />
+      {/* Drive bays along the front, one of them busy. */}
+      {[0, 1, 2, 3].map((i) => {
+        const x = x0 + 14 + i * 44;
+        return (
+          <g key={i}>
+            <Face ps={[[x, front, 42], [x + 36, front, 42], [x + 36, front, 12], [x, front, 12]]} tone="right" ink="line" />
+            <Line ps={[[x + 6, front, 19], [x + 22, front, 19]]} ink={i === 1 ? "accent" : "line"} />
+          </g>
+        );
+      })}
+      <Node p={[x0 + W - 20, front, 27]} ink="accent" />
+      {cases.map(([t, h], i) => {
+        const x = xs[i];
+        const on = i === picked;
+        const up = on ? 22 : 0;
+        const z = H + up;
+        const one = (
+          <>
+            <Box at={[x, cy, z]} size={[t, deep, h]} ink={on ? "accent" : "ink"} top={on ? "accent" : "top"} />
+            {/* The title on its spine. */}
+            <Line ps={[[x + t / 2, cf, z + h - 12], [x + t / 2, cf, z + h - (i % 2 ? 46 : 58)]]} ink={on ? "accent" : "line"} width={on ? 2 : 1} />
+            {on && (
+              <Face ps={[[x + 8, cf, z + 28], [x + 8, cf, z + 12], [x + 20, cf, z + 20]]} tone="accent" ink="accent" />
+            )}
+          </>
+        );
+        return on ? (
+          <Move key={x} to="translateY(-20px)">
+            {one}
+          </Move>
+        ) : (
+          <g key={x}>{one}</g>
+        );
+      })}
+    </Art>
+  );
+}
+
 export const SCENES = {
+  messages: MessagesArt,
+  shelf: ShelfArt,
   portal: PortalArt,
   highway: HighwayArt,
   handbook: HandbookArt,

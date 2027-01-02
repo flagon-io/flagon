@@ -60,12 +60,14 @@ const FOOT = clearOfSlant(0.7, 0.95);
 /** Nothing has shipped yet, so the rail leads with what's brewing. */
 const BREWING = PRODUCTS.length === 0;
 
-/** Unannounced products, held in place on the rail. While the first is
- * brewing, its own card stands in for "Next up". */
+/** The next, unannounced product, held in place on the rail. While the first
+ * is brewing, its own card stands in for "Next up". Just one, so the real
+ * products keep enough width for their cards. */
 const PLACEHOLDERS = [
-  { key: "next", label: "Next up", note: "In the workshop. We'll show it when it's ready." },
-  { key: "later", label: "After that", note: "Still a sketch on a whiteboard." },
-].slice(BREWING ? 1 : 0);
+  BREWING
+    ? { key: "later", label: "After that", note: "Still a sketch on a whiteboard." }
+    : { key: "next", label: "Next up", note: "In the workshop. We'll show it when it's ready." },
+];
 
 /** Every card on the rail: the products (or the one brewing), the
  * placeholders, and the invitation. */
@@ -204,7 +206,7 @@ function ProductTile({ product }: { product: Product }) {
 
         <div className="flex flex-col gap-3" style={FOOT}>
           <Tag
-            className="self-start before:border before:border-(--tag)"
+            className="self-start whitespace-nowrap before:border before:border-(--tag)"
             style={{ "--tag": card.accent, color: card.accent } as CSSProperties}
           >
             {product.status}

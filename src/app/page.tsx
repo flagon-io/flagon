@@ -115,7 +115,7 @@ export default function Home() {
       <Section divider>
         <SectionHeader
           title="In the workshop."
-          lead="Client work pays the bills and shows us what's missing. Our own products grow out of it, each with its own name and room to grow."
+          lead="Client work pays the bills and shows us what's missing. Our own products grow out of it, each with its own team and room to grow."
         />
         <ProductRail className="mt-8" />
         <div className="mt-4 px-6 sm:px-8">

@@ -110,6 +110,218 @@ export type Product = {
  */
 export const PRODUCTS: Product[] = [
   {
+    id: "chat",
+    name: "Flagon Chat",
+    url: "https://flagon.chat",
+    domain: "flagon.chat",
+    tagline: "One chat app for work and everyone else.",
+    description:
+      "Flagon Chat puts your company, your guild, and your family in one fast, native app, with your email, calendar, and tasks beside them. It's open source and yours to run, and it will never be priced per seat.",
+    status: "In development",
+    logo: {
+      // Rendered from the header of Flagon Chat's own site (its inline mark,
+      // and the name in Hanken Grotesk Bold), until flagon.chat publishes a
+      // logo file.
+      light: "/products/chat/wordmark-light.svg",
+      dark: "/products/chat/wordmark-dark.svg",
+      aspect: 122.88 / 26,
+    },
+    card: {
+      background: [
+        "radial-gradient(75% 45% at 50% 46%, rgba(45, 212, 191, 0.18), transparent 70%)",
+        "radial-gradient(80% 40% at 50% 100%, rgba(20, 166, 151, 0.3), transparent 70%)",
+        "linear-gradient(180deg, #0b2423, #090b0c)",
+      ].join(", "),
+      ink: "#f2f4f4",
+      accent: "#2dd4bf",
+      surfaces: ["desktop", "keyboard"],
+      scene: "messages",
+      artClass: "art-chat",
+    },
+    page: {
+      pitch: "Your boss gets a workspace, not you.",
+      story: [
+        "Most of us keep one chat app for work, another for friends, and a third for family, and each of them is a web page in a window, using up memory. The work one charges for every person you add, so growing costs more even when nothing else has changed.",
+        "We're building one app for all of it. You have one account, and it's yours. Every workspace sits in the same list, and none of them can tell the others are there. Nobody reads a direct message they aren't in: not the owner, not an admin, and there's no setting that changes it.",
+        "It's a real app, written for your computer, with no browser hiding inside. The server will be the same open-source build for everyone, with every feature in it, whether we host it, somebody else does, or it sits on a spare computer in your cupboard.",
+        "It's early, and there's nothing to download yet. The desktop app runs on Windows as an early build, filled with made-up people. The server comes next, so messages can reach someone, and macOS and Linux are on the way. Calls with sound and picture, phones, and bringing your history with you come later.",
+      ],
+      stepsHeader: {
+        title: "How it will work",
+        lead: "One app, as many workspaces as you like, on whichever servers you trust.",
+      },
+      steps: [
+        {
+          title: "Make one account",
+          body: "It belongs to you, not to your employer. Leave a job and the rest of your workspaces don't notice.",
+        },
+        {
+          title: "Pick who hosts it",
+          body: "Use our cloud or someone else's, host workspaces for other people, or run just your own.",
+        },
+        {
+          title: "See it all in one list",
+          body: "The app signs in to every server you use and shows them as one, with a single bell for whatever needs you.",
+        },
+        {
+          title: "Give the chores away",
+          body: "Agents draft replies and pick up tasks, using the AI you bring. Nothing goes out until you say yes.",
+        },
+      ],
+      featuresHeader: {
+        title: "What makes it different",
+        lead: "Chat that treats you as a person with a whole life, and a company as a guest in it.",
+      },
+      features: [
+        {
+          title: "Native, not a web page",
+          body: "It draws every pixel itself, so your memory and battery are left for your own work.",
+        },
+        {
+          title: "Work can't see home",
+          body: "Your calendar shows work and your own life side by side. A workspace learns nothing about the others unless you let it.",
+        },
+        {
+          title: "More than messages",
+          body: "Your email, calendar, tasks, and voice rooms share the same window, and the same quiet.",
+        },
+        {
+          title: "Agents that ask first",
+          body: "Each workspace decides whose AI it allows, and everyone in it can see which. A workspace's agents never read direct messages.",
+        },
+        {
+          title: "Every feature included",
+          body: "Single sign-on, audit logs, roles, and retention are for everyone. There's no paid edition to move up to.",
+        },
+        {
+          title: "Free to leave",
+          body: "Export a workspace and take it to another host or a server of your own, or bring it back.",
+        },
+      ],
+      pricing: {
+        summary:
+          "There's nothing to pay for yet. When there is, running it yourself will be free, and Flagon Chat Cloud will cost what it costs us plus a markup we state openly. We'll post prices once we know the real costs.",
+        points: [
+          "Never priced per seat",
+          "The same features either way, and the same public price for everyone",
+          "Open source under MIT, and free to run yourself",
+        ],
+      },
+      links: [
+        { label: "Visit flagon.chat", href: "https://flagon.chat", hint: "flagon.chat" },
+        { label: "Look at every feature", href: "https://flagon.chat/features", hint: "flagon.chat/features" },
+        { label: "See what's coming", href: "https://flagon.chat/coming-soon", hint: "flagon.chat/coming-soon" },
+        { label: "Read the code", href: "https://github.com/flagon-io/chat", hint: "github.com/flagon-io/chat" },
+      ],
+    },
+  },
+  {
+    id: "cask",
+    name: "Cask",
+    url: "https://cask.flagon.io",
+    domain: "cask.flagon.io",
+    tagline: "Your media. Your rules.",
+    description:
+      "Cask is a free, open-source media server you run at home. Point it at your folders and it organizes your movies and shows, takes requests from the household, and plays them straight in a browser.",
+    status: "In development",
+    logo: {
+      // Cask's own lockup (the Brand component in its app: the barrel icon
+      // and the lettering in wordmark.tsx), until cask.flagon.io publishes a
+      // logo file. Only the lettering's color changes for light backgrounds.
+      light: "/products/cask/wordmark-light.svg",
+      dark: "/products/cask/wordmark-dark.svg",
+      aspect: 79 / 28,
+    },
+    card: {
+      background: [
+        "radial-gradient(75% 45% at 50% 46%, rgba(255, 155, 80, 0.2), transparent 70%)",
+        "radial-gradient(70% 40% at 50% 100%, rgba(255, 240, 208, 0.1), transparent 70%)",
+        "linear-gradient(180deg, #241811, #0b0c0e)",
+      ].join(", "),
+      ink: "#faf9f6",
+      accent: "#ff9955",
+      surfaces: ["web", "api"],
+      scene: "shelf",
+      artClass: "art-cask",
+    },
+    page: {
+      pitch: "The movies and shows you own, on a server you own.",
+      story: [
+        "Running your own media library at home usually means running a handful of programs: one to play things, one for movies, another for shows, one more so the family can ask for something. Each has its own settings and its own idea of what you have, and keeping them in agreement becomes a hobby.",
+        "Cask does that work in one place. It knows what's in your library, which episodes are missing, who asked for what, and how much room is left. Your household gets one site to browse, ask, and watch, and you decide what each of them can do.",
+        "It lives on your hardware and it's open source under the MIT License. It doesn't come with any movies or shows: you bring your own, and use sources you have permission to use.",
+        "It's an early alpha, and under heavy development. You can run it today with Docker, but keep the setup you have, and try Cask next to it on sample files until you trust it.",
+      ],
+      stepsHeader: {
+        title: "How it works",
+        lead: "From a folder of files to movie night, without leaving your own network.",
+      },
+      steps: [
+        {
+          title: "Start it up",
+          body: "It runs in Docker, next to whatever you already have. A one-time code makes you the owner.",
+        },
+        {
+          title: "Point it at your folders",
+          body: "Cask catalogs what's there and keeps watching. Mount them read-only and it can't touch your files.",
+        },
+        {
+          title: "Let people ask",
+          body: "Everyone in the house can browse and request. You approve, or set rules that do it for you.",
+        },
+        {
+          title: "Press play",
+          body: "Watch in a browser, switch audio tracks, and pick up where you left off on another device.",
+        },
+      ],
+      featuresHeader: {
+        title: "What makes it different",
+        lead: "One server for the whole job, that gets along with the ones you already run.",
+      },
+      features: [
+        {
+          title: "One library",
+          body: "Movies and episodes in one place, with what you have and what's missing side by side.",
+        },
+        {
+          title: "Household requests",
+          body: "Everyone gets their own account, with separate approval rules for streams and downloads.",
+        },
+        {
+          title: "Plays in your browser",
+          body: "Files your browser understands play as they are. Cask can convert many of the others as you watch.",
+        },
+        {
+          title: "Storage you control",
+          body: "Reserve free space, protect favorites, and see exactly which files a cleanup would remove before it does.",
+        },
+        {
+          title: "Works with what you have",
+          body: "Connect Plex and your existing media managers, and compare results before you hand anything over.",
+        },
+        {
+          title: "More than movies",
+          body: "It catalogs your music, ebooks, audiobooks, magazines, and comics too.",
+        },
+      ],
+      pricing: {
+        summary:
+          "Cask is free. It runs on your own hardware, so there's nothing for us to host and nothing to bill you for.",
+        points: [
+          "The whole thing, free",
+          "Runs on a computer you already have",
+          "Open source under MIT",
+        ],
+      },
+      links: [
+        { label: "Visit cask.flagon.io", href: "https://cask.flagon.io", hint: "cask.flagon.io" },
+        { label: "Try it next to your setup", href: "https://cask.flagon.io/#install", hint: "cask.flagon.io" },
+        { label: "Read the docs", href: "https://github.com/flagon-io/cask#readme", hint: "github.com/flagon-io/cask" },
+        { label: "Report a problem", href: "https://github.com/flagon-io/cask/issues", hint: "github.com/flagon-io/cask" },
+      ],
+    },
+  },
+  {
     id: "exoverse",
     name: "Exoverse",
     url: "https://exoverse.io",
