@@ -145,7 +145,7 @@ export const CATALOG: Product[] = [
       artClass: "art-chat",
     },
     page: {
-      pitch: "Your boss gets a workspace, not you.",
+      pitch: "Work, friends, and family in one app, on an account that's yours.",
       story: [
         "Most of us keep one chat app for work, another for friends, and a third for family, and each of them is a web page in a window, using up memory. The work one charges for every person you add, so growing costs more even when nothing else has changed.",
         "We're building one app for all of it. You have one account, and it's yours. Every workspace sits in the same list, and none of them can tell the others are there. Nobody reads a direct message they aren't in: not the owner, not an admin, and there's no setting that changes it.",
